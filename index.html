@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChocoTasty — Chocotejas Premium</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/891/891407.png">
+    <meta name="description" content="Chocotejas artesanales - ChocoTasty. Pide online, pago con PayPal y envío.">
+    <style>
+        /* ========== Paleta y base ========== */
+        :root {
+            --bg-1: #FFF8F0;
+            --bg-2: #FFF0D8;
+            --cream: #FFF7ED;
+            --choco: #3a231e;
+            --brown: #5A3A2E;
+            --accent: #ff8d3b;
+            --accent-dark: #d86b22;
+            --glass: rgba(255, 255, 255, 0.7);
+            --card-shadow: 0 18px 40px rgba(44, 26, 20, 0.12);
+            --rounded: 16px;
+            font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+            color: var(--choco);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ========== Header ========== */
+        header {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(6px);
+            z-index: 30;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .brand img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, .12)
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            margin: 0;
+            letter-spacing: 0.6px
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--brown);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 8px;
+            transition: all .18s
+        }
+
+        nav a:hover {
+            background: rgba(255, 140, 59, 0.08);
+            transform: translateY(-2px);
+            color: var(--accent-dark)
+        }
+
+        /* ========== Hero ========== */
+        .hero {
+            margin-top: 86px;
+            padding: 60px 18px 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            align-items: center
+        }
+
+        @media(min-width:920px) {
+            .hero-inner {
+                grid-template-columns: 1fr 460px
+            }
+        }
+
+        .hero h2 {
+            font-size: 44px;
+            margin: 0 0 10px;
+            line-height: 1.02
+        }
+
+        .hero p {
+            margin: 0 auto;
+            color: #563e37;
+            max-width: 680px;
+            font-size: 16px
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, #ffffff, #fff7f1);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            transform-style: preserve-3d;
+            transition: transform .4s cubic-bezier(.2, .9, .3, 1);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-8px) rotateX(3deg)
+        }
+
+        .product-photo {
+            width: 100%;
+            border-radius: 14px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12);
+            transform-origin: center center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        /* ========== Featured / Cards ========== */
+        .features {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px 18px;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .feature {
+            background: linear-gradient(180deg, #fff, #fff7f3);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: transform .35s, box-shadow .35s;
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        .feature:hover {
+            transform: perspective(800px) rotateX(6deg) translateY(-6px);
+            box-shadow: 0 34px 70px rgba(0, 0, 0, 0.14);
+        }
+
+        .feature img {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 12px
+        }
+
+        /* ========== Product area ========== */
+        .product-grid {
+            max-width: 1200px;
+            margin: 16px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 26px
+        }
+
+        @media(min-width:980px) {
+            .product-grid {
+                grid-template-columns: 520px 1fr
+            }
+        }
+
+        .product-card {
+            background: linear-gradient(180deg, #fff, #fff8f3);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            transition: transform .3s;
+            transform-origin: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) rotateX(3deg)
+        }
+
+        .product-info h3 {
+            margin-top: 0;
+            font-size: 28px
+        }
+
+        .product-info p {
+            color: #5b3f38;
+            line-height: 1.6
+        }
+
+        /* ========== Order / summary & controls ========== */
+        .order-panel {
+            background: linear-gradient(180deg, #fff9f1, #fff);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .order-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        .order-row .field {
+            flex: 1;
+            min-width: 140px
+        }
+
+        label {
+            font-size: 13px;
+            color: #6d4b41;
+            display: block;
+            margin-bottom: 6px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #e8dcd3;
+            font-size: 14px
+        }
+
+        .summary {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-weight: 600
+        }
+
+        .tot {
+            font-size: 18px;
+            color: var(--choco);
+            margin-top: 8px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 18px 36px rgba(255, 141, 59, 0.18);
+        }
+
+        .btn.alt {
+            background: #25D366;
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.12)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--choco);
+            border: 1px solid rgba(58, 35, 30, 0.06)
+        }
+
+        small.note {
+            display: block;
+            margin-top: 8px;
+            color: #6b4a3f
+        }
+
+        /* ========== Floating cart button ========== */
+        .cart-fab {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+            color: white;
+            padding: 14px 16px;
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            z-index: 40;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 800;
+        }
+
+        .cart-count {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 6px 8px;
+            border-radius: 10px;
+            font-weight: 700
+        }
+
+        /* ========== Cart popup ========== */
+        .cart-popup {
+            position: fixed;
+            right: 18px;
+            bottom: 76px;
+            width: 340px;
+            background: linear-gradient(180deg, #fff, #fff8f3);
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+            z-index: 45;
+            display: none;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 6px;
+            border-bottom: 1px solid #f1e6df
+        }
+
+        .cart-item:last-child {
+            border-bottom: 0
+        }
+
+        .cart-item img {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            object-fit: cover
+        }
+
+        .cart-item .meta {
+            flex: 1
+        }
+
+        .cart-item .meta strong {
+            display: block
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        /* ========== PayPal container ========== */
+        #paypal-buttons {
+            margin-top: 12px
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            max-width: 1200px;
+            margin: 32px auto 40px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            background: linear-gradient(180deg, #3a231e, #2b1310);
+            color: #fff
+        }
+
+        /* ========== Utilities ========== */
+        .hidden {
+            display: none
+        }
+
+        .muted {
+            color: #6d4b41
+        }
+
+        .center {
+            text-align: center
+        }
+
+        /* ========== Responsive tweaks ========== */
+        @media(max-width:520px) {
+            header {
+                left: 10px;
+                right: 10px
+            }
+
+            .hero h2 {
+                font-size: 28px
+            }
+
+            .product-grid {
+                padding: 12px
+            }
+
+            .cart-popup {
+                right: 10px;
+                left: 10px;
+                width: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <img src="https://cdn-icons-png.flaticon.com/512/891/891407.png" alt="logo">
+            <div>
+                <h1>ChocoTasty</h1>
+                <div style="font-size:12px;color:#6d4b41">Chocotejas Premium • Hechas a mano</div>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home">Inicio</a>
+            <a href="#postre">Chocotejas</a>
+            <a href="#comprar">Comprar</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div>
+                    <h2>Chocotejas Artesanales — ChocoTejs 🍫✨</h2>
+                    <p>El clásico sabor peruano con un toque moderno: rellenas, brillantes y listas para regalar. Pide
+                        online,
+                        paga seguro y recibe donde quieras.</p>
+
+                    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px">
+                        <button class="btn" id="ctaOrder">Pedir ahora</button>
+                        <a class="btn ghost" href="#postre">Ver opciones</a>
+                    </div>
+
+                    <div style="margin-top:18px" class="center muted">Envíos: Independencia (Pisco) • Nacional</div>
+                </div>
+
+                <div>
+                    <div class="hero-card">
+                        <img class="product-photo"
+                            src="https://images.unsplash.com/photo-1615557968588-0f27a39e3f2c?auto=format&fit=crop&w=800&q=80"
+                            alt="Chocotejas">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features" aria-label="Características">
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="">
+                <h4>Chocolate Premium</h4>
+                <p>Usamos cacao selecto para un sabor intenso y textura sedosa.</p>
+            </div>
+
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="">
+                <h4>Relleno Artesanal</h4>
+                <p>Manjar blanco y pecanas, cocido a baja temperatura para cremosidad perfecta.</p>
+            </div>
+
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/512/565/565654.png" alt="">
+                <h4>Empaque de Regalo</h4>
+                <p>Cajas elegantes listas para sorprender en cualquier ocasión.</p>
+            </div>
+        </section>
+
+        <!-- PRODUCT + ORDER -->
+        <section class="product-grid" id="postre">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1589712185685-63f37a985e7b?auto=format&fit=crop&w=900&q=80"
+                    alt="Chocotejas" style="width:100%;border-radius:12px;margin-bottom:14px">
+                <div class="product-info">
+                    <h3>Chocotejas Premium</h3>
+                    <p>Delicadas capas de chocolate con relleno generoso. Disponibles en cajas de 4, 6 y 12.
+                        Personalizamos para
+                        eventos y regalos corporativos.</p>
+                    <p class="muted">Precios referenciales.</p>
+                </div>
+            </div>
+
+            <aside class="order-panel" id="comprar">
+                <form id="orderForm" action="FORM_ACTION" method="POST" target="_blank">
+                    <div class="order-row">
+                        <div class="field">
+                            <label for="name">Nombre completo</label>
+                            <input id="name" name="name" required placeholder="Ej: Ana Pérez">
+                        </div>
+                        <div class="field">
+                            <label for="phone">WhatsApp</label>
+                            <input id="phone" name="phone" required placeholder="Ej: +51 9XXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="order-row">
+                        <div class="field">
+                            <label for="box">Caja</label>
+                            <select id="box" name="box" required>
+                                <option value="4" data-price="18">Caja x4 — S/18</option>
+                                <option value="6" data-price="26">Caja x6 — S/26</option>
+                                <option value="12" data-price="48">Caja x12 — S/48</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="quantity">Cantidad (cajas)</label>
+                            <input id="quantity" name="quantity" type="number" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="order-row">
+                        <div class="field">
+                            <label for="shippingZone">Envío</label>
+                            <select id="shippingZone" name="shippingZone" required>
+                                <option value="pick" data-price="0">Recojo en tienda (Independencia, Pisco) — S/0
+                                </option>
+                                <option value="local" data-price="6">Envío local — S/6</option>
+                                <option value="provincial" data-price="12">Envío provincial — S/12</option>
+                                <option value="nacional" data-price="20">Envío nacional — S/20</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="address">Dirección (si aplica)</label>
+                            <input id="address" name="address" placeholder="Dirección de entrega">
+                        </div>
+                    </div>
+
+                    <div style="margin-top:6px">
+                        <label for="notes">Notas (fecha / alergias)</label>
+                        <textarea id="notes" name="notes" rows="2" placeholder="Ej: Entregar por la tarde"></textarea>
+                    </div>
+
+                    <div class="summary" id="summary">
+                        <div id="summaryDetails">Caja x4 • 1 unidad • Envío: Recojo • <strong>Total: S/ 18.00</strong>
+                        </div>
+                        <div class="tot muted" id="totSmall">Subtotal S/18.00 • Envío S/0.00</div>
+                    </div>
+
+                    <!-- campos ocultos para enviar con Formspree -->
+                    <input type="hidden" name="total" id="totalField" value="">
+                    <input type="hidden" name="payment_status" id="paymentStatus" value="pendiente">
+
+                    <div class="actions">
+                        <button type="button" class="btn" id="payWithPaypal">Pagar con PayPal</button>
+                        <button type="button" class="btn alt" id="addToCartBtn">Agregar al carrito</button>
+                        <button type="submit" class="btn ghost" style="margin-left:auto">Enviar pedido (pago
+                            manual)</button>
+                    </div>
+
+                    <small class="note">Al enviar el formulario te contactaremos para confirmar pago y coordinar
+                        envío.</small>
+                </form>
+
+                <!-- Contenedor PayPal -->
+                <div id="paypalContainer" class="hidden">
+                    <div id="paypal-buttons"></div>
+                    <button id="cancelPaypal" class="btn ghost" style="margin-top:8px">Cancelar pago</button>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Testimonios sencillo -->
+        <section style="max-width:1100px;margin:12px auto;padding:20px">
+            <h3 style="margin-bottom:12px">Lo que dicen</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                <div class="feature">
+                    <strong>★ ★ ★ ★ ★</strong>
+                    <p class="muted">"Increíbles, textura perfecta. Volveré a pedir." — Mariela</p>
+                </div>
+                <div class="feature">
+                    <strong>★ ★ ★ ★ ★</strong>
+                    <p class="muted">"Regalo ideal para la familia, todos encantados." — Jorge</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Cart Button -->
+    <div class="cart-fab" id="cartFab" title="Ver carrito">
+        Carrito <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cartPopup" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong>Tu carrito</strong>
+            <button id="clearCart" class="btn ghost" style="padding:6px 10px">Vaciar</button>
+        </div>
+        <div id="cartItems" style="max-height:220px;overflow:auto"></div>
+        <div class="cart-actions">
+            <div style="font-weight:700" id="cartTotal">Total: S/0.00</div>
+            <div>
+                <button class="btn" id="checkoutCart">Pagar</button>
+            </div>
+        </div>
+        <small class="muted" style="display:block;margin-top:8px">También recibirás un mensaje para confirmar el
+            pedido.</small>
+    </div>
+
+    <footer>
+        © 2025 ChocoTasty • Chocotejas Artesanales — Hechas con ❤ en Independencia, Pisco
+    </footer>
+
+    <!-- PayPal SDK (reemplaza PAYPAL_CLIENT_ID por tu client-id real) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=PAYPAL_CLIENT_ID&currency=PEN"></script>
+
+    <script>
+        /* ======== DOM referencias ======== */
+        const box = document.getElementById('box');
+        const quantity = document.getElementById('quantity');
+        const shippingZone = document.getElementById('shippingZone');
+        const summaryDetails = document.getElementById('summaryDetails');
+        const totalField = document.getElementById('totalField');
+        const payBtn = document.getElementById('payWithPaypal');
+        const paypalContainer = document.getElementById('paypalContainer');
+        const orderForm = document.getElementById('orderForm');
+        const cancelPaypal = document.getElementById('cancelPaypal');
+        const summary = document.getElementById('summaryDetails');
+        const totSmall = document.getElementById('totSmall');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const cartFab = document.getElementById('cartFab');
+        const cartPopup = document.getElementById('cartPopup');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const clearCart = document.getElementById('clearCart');
+        const checkoutCart = document.getElementById('checkoutCart');
+        const ctaOrder = document.getElementById('ctaOrder');
+
+        // Valores por defecto
+        function priceOf(el) {
+            return Number(el.options ? el.options[el.selectedIndex].dataset.price : el.dataset.price) || 0;
+        }
+
+        function updateSummary() {
+            const boxPrice = priceOf(box);
+            const qty = Math.max(1, Number(quantity.value) || 1);
+            const shipping = priceOf(shippingZone);
+            const subtotal = boxPrice * qty;
+            const total = subtotal + shipping;
+      suasync function name(params) {
+                mmary.innerHTML = Caja: ${ box.options[box.selectedIndex].text } • Cantidad: ${ qty } • Envío: S / ${ shipping.toFixed(2) } • <strong>Total: S/ ${total.toFixed(2)}</strong>;
+                totSmall.textContent = Subtotal S / ${ subtotal.toFixed(2) } • Envío S / ${ shipping.toFixed(2) };
+                totalField.value = total.toFixed(2);
+            }
+        }
+
+        // eventos
+        [box, quantity, shippingZone].forEach(el => el && el.addEventListener('change', updateSummary));
+        [box, quantity, shippingZone].forEach(el => el && el.addEventListener('input', updateSummary));
+        updateSummary();
+
+        /* ===== CART logic (simple, localStorage) ===== */
+        const CART_KEY = 'chocotasty_cart_v1';
+        function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || [] } catch (e) { return [] } }
+        function saveCart(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); updateCartUI(); }
+        function addToCartItem(item) {
+            const items = loadCart();
+            items.push(item);
+            saveCart(items);
+            animateFab();
+        }
+        function clearCartItems() { localStorage.removeItem(CART_KEY); updateCartUI(); }
+
+        function updateCartUI() {
+            const items = loadCart();
+            cartCount.textContent = items.length;
+            cartItems.innerHTML = '';
+            let total = 0;
+            items.forEach((it, idx) => {
+                total += Number(it.total);
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+          <img src="${it.img}" alt="chocoteja">
+          <div class="meta">
+            <strong>${it.title}</strong>
+            <small class="muted">Caja ${it.box} • x${it.qty}</small>
+          </div>
+          <div style="font-weight:700">S/${Number(it.total).toFixed(2)}</div>
+          <button data-idx="${idx}" style="background:transparent;border:0;color:var(--accent);cursor:pointer">Eliminar</button>
+        `;
+                const btn = div.querySelector('button');
+                btn.onclick = () => {
+                    const cur = loadCart(); cur.splice(idx, 1); saveCart(cur);
+                };
+                cartItems.appendChild(div);
+            });
+            cartTotal.textContent = Total: S / ${ total.toFixed(2) };
+        }
+        function animateFab() {
+            cartFab.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
+        }
+
+        // agregar al carrito
+        addToCartBtn.addEventListener('click', () => {
+            const name = document.getElementById('name').value.trim() || 'Cliente';
+            const phone = document.getElementById('phone').value.trim() || '';
+            const boxVal = box.value;
+            const qtyVal = Math.max(1, Number(quantity.value) || 1);
+            const shippingVal = priceOf(shippingZone);
+            const boxPrice = priceOf(box);
+            const subtotal = boxPrice * qtyVal;
+            const total = subtotal + shippingVal;
+
+            const item = {
+                title: 'Chocotejas Premium',
+                box: boxVal,
+                qty: qtyVal,
+                total: total.toFixed(2),
+                img: 'https://images.unsplash.com/photo-1589712185685-63f37a985e7b?auto=format&fit=crop&w=400&q=80'
+            };
+            addToCartItem(item);
+            alert('Añadido al carrito. Puedes ver el carrito en el botón abajo a la derecha.');
+        });
+
+        // abrir carrito
+        cartFab.addEventListener('click', () => {
+            if (cartPopup.style.display === 'block') { cartPopup.style.display = 'none'; cartPopup.setAttribute('aria-hidden', 'true'); }
+            else { cartPopup.style.display = 'block'; cartPopup.setAttribute('aria-hidden', 'false'); updateCartUI(); }
+        });
+        clearCart.addEventListener('click', () => { if (confirm('Vaciar carrito?')) { clearCartItems(); } });
+
+        // checkout desde carrito -> abre PayPal area (muestra botones)
+        checkoutCart.addEventListener('click', () => {
+            const items = loadCart();
+            if (items.length === 0) { alert('Tu carrito está vacío'); return; }
+            // agregar primer item details to form (simple): acumulamos total
+            const total = items.reduce((s, i) => s + Number(i.total), 0).toFixed(2);
+            totalField.value = total;
+            document.getElementById('paymentStatus').value = 'pendiente';
+            paypalContainer.classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('paypal-buttons').offsetTop - 100, behavior: 'smooth' });
+            renderPayPalButtons(); // rendera o usa lo existente
+        });
+
+        // CTA order (ir al formulario)
+        ctaOrder.addEventListener('click', () => { document.getElementById('name').focus(); window.location.hash = '#comprar'; });
+
+        // render payPal only once
+        let paypalRendered = false;
+        function renderPayPalButtons() {
+            if (paypalRendered) return;
+            paypalRendered = true;
+            paypal.Buttons({
+                style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'pay' },
+                createOrder: function (data, actions) {
+                    updateSummary();
+                    // preferimos el valor del formulario (si user vino desde carrito, totalField fue puesto)
+                    const amount = parseFloat(totalField.value || '0.00').toFixed(2);
+                    if (Number(amount) <= 0) { alert('Total debe ser mayor a 0. Añade algo al carrito o selecciona cantidad.'); return Promise.reject(); }
+                    return actions.order.create({
+                        purchase_units: [{ amount: { value: amount, currency_code: 'PEN' }, description: 'Pedido ChocoTejs - ChocoTasty' }]
+                    });
+                },
+                onApprove: function (data, actions) {
+                    return actions.order.capture().then(function (details) {
+                        document.getElementById('paymentStatus').value = 'pagado';
+                        const input = document.createElement('input'); input.type = 'hidden'; input.name = 'paypal_order_id'; input.value = data.orderID; orderForm.appendChild(input);
+                        // enviar form a Formspree mediante fetch
+                        const formData = new FormData(orderForm);
+                        fetch(orderForm.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+                            .then(res => {
+                                if (res.ok) {
+                                    alert('Pago confirmado y pedido enviado. ¡Gracias! Te contactaremos pronto.');
+                                    orderForm.reset();
+                                    updateSummary();
+                                    clearCartItems();
+                                    paypalContainer.classList.add('hidden');
+                                } else {
+                                    alert('Pago confirmado, pero no se pudo enviar automáticamente el pedido. Te contactaremos.');
+                                }
+                            }).catch(() => {
+                                alert('Pago confirmado. Hubo un error al enviar el pedido; te contactaremos por WhatsApp.');
+                            });
+                    });
+                },
+                onCancel: function () { alert('Pago cancelado.'); },
+                onError: function (err) { console.error(err); alert('Error en PayPal, inténtalo más tarde.'); }
+            }).render('#paypal-buttons');
+        }
+
+        cancelPaypal.addEventListener('click', () => { paypalContainer.classList.add('hidden'); });
+
+        // Envío del formulario manual (botón enviar)
+        orderForm.addEventListener('submit', (e) => {
+            // Se envía a Formspree en nueva pestaña (target="_blank"), mantengo alerta de confirmación
+            const total = totalField.value || '0.00';
+            if (Number(total) <= 0) { if (!confirm('El total es S/0.00. ¿Deseas enviar igual el pedido?')) { e.preventDefault(); return; } }
+            alert('Formulario enviado. Te contactaremos para confirmar pago y envío.');
+            // Nota: puedes cambiar a fetch si prefieres envío sin salir de la página.
+        });
+
+        // init
+        (function init() { updateSummary(); updateCartUI(); })();
+    </script>
+</body>
+
+</html>
